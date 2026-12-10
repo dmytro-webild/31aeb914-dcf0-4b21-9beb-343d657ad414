@@ -22,6 +22,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Results",
+              href: "#results"
+            },
+            {
               name: "Installations",
               href: "#model"
             }
@@ -46,6 +50,10 @@ export default function Layout() {
                 {
                   text: "Digital Check-In",
                   href: "#services"
+                },
+                {
+                  text: "Work & Audit Results",
+                  href: "#results"
                 },
                 {
                   text: "Concierge Staffing",
