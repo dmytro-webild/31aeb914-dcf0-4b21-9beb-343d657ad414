@@ -1,6 +1,7 @@
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
+import WorkResultsSlider from "@/components/sections/results/WorkResultsSlider";
 import AboutParticleShape from "@/components/sections/about/AboutParticleShape";
 import TestimonialPaperCarousel from "@/components/sections/testimonial/TestimonialPaperCarousel";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
@@ -81,6 +82,10 @@ export default function HomePage() {
           ]}
           linkText="Learn more"
         />
+      </div>
+
+      <div id="results" data-webild-section="WorkResultsSlider" data-webild-section-id="WorkResultsSlider-1" data-section="results">
+        <WorkResultsSlider />
       </div>
 
       <div id="model" data-webild-section="AboutParticleShape" data-webild-section-id="AboutParticleShape-1" data-section="model">
