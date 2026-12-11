@@ -35,11 +35,11 @@ export interface LiquidGlassCarouselProps {
 }
 
 const defaultItems: LiquidGlassItem[] = [
-  { image: "https://images.pexels.com/photos/31783554/pexels-photo-31783554.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Northbound", subtitle: "Fjord Route Field Guide" },
-  { image: "https://images.pexels.com/photos/8112139/pexels-photo-8112139.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Field Notes", subtitle: "Moving Weather Study" },
-  { image: "https://images.pexels.com/photos/35899861/pexels-photo-35899861.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Granite", subtitle: "Vertical Face Record" },
-  { image: "https://images.pexels.com/photos/6684785/pexels-photo-6684785.jpeg?auto=compress&cs=tinysrgb&w=1200", title: "Long Road", subtitle: "Horizon Line Journal" },
-  { image: "https://images.pexels.com/photos/18087454/pexels-photo-18087454.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Shoreline", subtitle: "Dusk Coast Editorial" },
+  { image: "https://img.b2bpic.net/free-photo/view-luxurious-hotel-interior-space_23-2150683471.jpg", title: "Northbound", subtitle: "Fjord Route Field Guide" },
+  { image: "https://img.b2bpic.net/free-photo/stone-floor-texture_1194-8951.jpg", title: "Field Notes", subtitle: "Moving Weather Study" },
+  { image: "https://img.b2bpic.net/free-photo/horizontal-shot-empty-road-monument-valley-usa-with-background-breathtaking-sky_181624-5035.jpg", title: "Granite", subtitle: "Vertical Face Record" },
+  { image: "https://img.b2bpic.net/free-photo/beautiful-view-foamy-waves-beach-sunset-captured-domburg-netherlands_181624-7110.jpg", title: "Long Road", subtitle: "Horizon Line Journal" },
+  { image: "https://img.b2bpic.net/free-photo/abstract-marble-texture-black-white-background-liquid-watercolor-technique_1258-101224.jpg", title: "Shoreline", subtitle: "Dusk Coast Editorial" },
 ];
 
 const vertexShader = `
