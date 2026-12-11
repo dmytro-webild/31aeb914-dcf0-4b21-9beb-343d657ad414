@@ -1,25 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { useState, useRef } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   Maximize2,
   X,
   TrendingUp,
   ShieldCheck,
   Zap,
-  Grid,
-  Layers,
-  CheckCircle2,
   BarChart3,
-  Globe
+  Globe,
+  Sparkles
 } from "lucide-react";
-import { motion, AnimatePresence, useMotionValue, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import BlurReveal from "@/components/kit/BlurReveal";
-import Media from "@/components/kit/Media";
 import { usePreloadImages } from "@/components/kit/kitMotion";
+import LiquidGlassCarousel, { type LiquidGlassItem } from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -131,56 +126,40 @@ export default function WorkResultsSlider({
   ariaLabel,
   className,
 }: WorkResultsSliderProps) {
-  const reduce = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>("All Results");
-  const [viewMode, setViewMode] = useState<"widget" | "slider">("widget");
-  const [activeItemId, setActiveItemId] = useState<string>(items[0]?.id || "");
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [activeModalItem, setActiveModalItem] = useState<WorkResultItem | null>(null);
 
   const filteredItems = items.filter(
     (item) => selectedCategory === "All Results" || item.category === selectedCategory
   );
 
-  const activeItem = items.find((i) => i.id === activeItemId) || filteredItems[0] || items[0];
-
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    loop: true,
-    duration: reduce ? 0 : 35,
-  });
+  const activeItem = filteredItems[activeIndex] || filteredItems[0] || items[0];
 
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "150%");
 
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const [snaps, setSnaps] = useState(filteredItems.length);
-  const progress = useMotionValue(0);
+  // Map portfolio items into LiquidGlassCarousel items format
+  const glassItems: LiquidGlassItem[] = filteredItems.map((item) => ({
+    id: item.id,
+    image: item.imageSrc,
+    title: item.title,
+    subtitle: `${item.client} • ${item.stat}`,
+    alt: item.imageAlt,
+    category: item.category,
+    client: item.client,
+    domain: item.domain,
+    stat: item.stat,
+    statLabel: item.statLabel,
+    highlight: item.highlight,
+    details: item.details,
+    tags: item.tags,
+  }));
 
-  const sync = useCallback(() => {
-    if (!emblaApi) return;
-    setCanPrev(emblaApi.canScrollPrev());
-    setCanNext(emblaApi.canScrollNext());
-    setCurrent(emblaApi.selectedScrollSnap());
-    setSnaps(emblaApi.scrollSnapList().length);
-  }, [emblaApi]);
-
-  const track = useCallback(() => {
-    if (!emblaApi) return;
-    const count = emblaApi.scrollSnapList().length;
-    progress.set(count > 1 ? Math.min(1, Math.max(0, emblaApi.scrollProgress())) : 1);
-  }, [emblaApi, progress]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    sync();
-    track();
-    emblaApi.on("select", sync).on("reInit", sync).on("scroll", track).on("reInit", track);
-    return () => {
-      emblaApi.off("select", sync).off("reInit", sync).off("scroll", track).off("reInit", track);
-    };
-  }, [emblaApi, sync, track]);
+  const handleCategorySelect = (cat: string) => {
+    setSelectedCategory(cat);
+    setActiveIndex(0);
+  };
 
   return (
     <section
@@ -201,8 +180,8 @@ export default function WorkResultsSlider({
               </BlurReveal>
             )}
             <div className="flex items-center gap-2 font-mono text-[length:var(--text-small)] text-accent">
-              <TrendingUp className="size-4" />
-              <span>5 Client Case Studies & Audits</span>
+              <Sparkles className="size-4" />
+              <span>Liquid Glass Lens Showcase</span>
             </div>
           </div>
 
@@ -238,14 +217,14 @@ export default function WorkResultsSlider({
             </div>
           </div>
 
-          {/* Category Filter Tabs & View Mode Toggle */}
+          {/* Category Filter Tabs */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
             <div className="flex flex-wrap items-center gap-2">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => handleCategorySelect(cat)}
                   className={cn(
                     "cursor-pointer px-3.5 py-1.5 font-mono text-[length:var(--text-small)] transition-all duration-200",
                     selectedCategory === cat
@@ -258,320 +237,146 @@ export default function WorkResultsSlider({
               ))}
             </div>
 
-            {/* Switcher View Modes */}
-            <div className="flex items-center gap-1.5 border border-border bg-background/60 p-1">
-              <button
-                type="button"
-                onClick={() => setViewMode("widget")}
-                className={cn(
-                  "flex items-center gap-1.5 px-3 py-1 font-mono text-[length:var(--text-small)] transition-colors",
-                  viewMode === "widget"
-                    ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <Grid className="size-3.5" />
-                <span>Widget Display</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("slider")}
-                className={cn(
-                  "flex items-center gap-1.5 px-3 py-1 font-mono text-[length:var(--text-small)] transition-colors",
-                  viewMode === "slider"
-                    ? "bg-foreground text-background"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <Layers className="size-3.5" />
-                <span>Carousel View</span>
-              </button>
+            <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <TrendingUp className="size-3.5 text-accent" />
+              <span>Drag or scroll to refract photos through glass</span>
             </div>
           </div>
         </div>
 
-        {/* WIDGET DISPLAY MODE */}
-        {viewMode === "widget" && (
-          <div className="flex flex-col gap-6">
-            {/* Featured Result Inspection Widget Card */}
-            <BlurReveal className="kit-card relative overflow-hidden border border-border bg-[color-mix(in_srgb,var(--background)_92%,transparent)] p-5 lg:p-8">
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                {/* Left side: Image Showcase with expand trigger */}
-                <div className="lg:col-span-7 flex flex-col gap-3">
-                  <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-neutral-950">
-                    <Media
-                      src={activeItem.imageSrc}
-                      alt={activeItem.imageAlt}
-                      loading="eager"
-                      decoding="async"
-                      className="size-full object-contain transition-transform duration-500 hover:scale-[1.01]"
-                    />
+        {/* Liquid Glass WebGL Shader Lens Carousel */}
+        <div className="relative overflow-hidden border border-border bg-black/40">
+          <LiquidGlassCarousel
+            items={glassItems}
+            lensColor="#ff8a50"
+            activeStep={activeIndex}
+            onActiveChange={(idx) => setActiveIndex(idx)}
+          />
+        </div>
 
-                    {/* Top status tag overlay */}
-                    <div className="absolute top-3 left-3 flex items-center gap-2 border border-border bg-background/90 px-3 py-1 font-mono text-[length:var(--text-small)] text-foreground backdrop-blur-md">
-                      <Zap className="size-3.5 text-accent" />
+        {/* Featured Result Active Item Details Card */}
+        {activeItem && (
+          <BlurReveal className="kit-card relative overflow-hidden border border-border bg-[color-mix(in_srgb,var(--background)_92%,transparent)] p-5 lg:p-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              {/* Left side: Client domain, verified badge, & inspect action */}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b border-border pb-6 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0">
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 font-mono text-[length:var(--text-small)] text-accent">
+                      <Zap className="size-4" />
                       <span>{activeItem.category}</span>
                     </div>
+                    <span className="font-mono text-xs text-muted-foreground">
+                      Item {pad(activeIndex + 1)} / {pad(filteredItems.length)}
+                    </span>
+                  </div>
 
-                    {/* Expand report button */}
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalItem(activeItem)}
-                      className="absolute bottom-3 right-3 flex items-center gap-2 border border-border bg-background/90 px-3 py-1.5 font-mono text-[length:var(--text-small)] text-foreground backdrop-blur-md transition-colors hover:bg-foreground hover:text-background"
-                      title="Expand full high-resolution image"
-                    >
-                      <Maximize2 className="size-3.5" />
-                      <span>Expand Image</span>
-                    </button>
+                  <h3 className="text-[length:var(--text-h2)] font-light leading-snug">
+                    {activeItem.title}
+                  </h3>
+
+                  <div className="flex items-center gap-2 font-mono text-[length:var(--text-small)] text-muted-foreground">
+                    <BarChart3 className="size-4 text-accent" />
+                    <span>{activeItem.client}</span>
                   </div>
 
                   {activeItem.domain && (
-                    <div className="flex items-center justify-between font-mono text-[length:var(--text-small)] text-muted-foreground px-1">
-                      <div className="flex items-center gap-1.5">
-                        <Globe className="size-3.5 text-accent" />
-                        <span>Client Domain: <strong className="text-foreground">{activeItem.domain}</strong></span>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-accent">
-                        <CheckCircle2 className="size-3.5" /> Verified Work
-                      </span>
+                    <div className="flex items-center gap-2 font-mono text-[length:var(--text-small)] text-foreground bg-background/60 p-2.5 border border-border">
+                      <Globe className="size-4 text-accent" />
+                      <span>Domain: <strong className="text-foreground">{activeItem.domain}</strong></span>
                     </div>
                   )}
                 </div>
 
-                {/* Right side: Detailed Audit / Website Metrics */}
-                <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-t border-border pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center gap-2 font-mono text-[length:var(--text-small)] text-accent">
-                      <BarChart3 className="size-4" />
-                      <span>{activeItem.client}</span>
-                    </div>
-
-                    <h3 className="text-[length:var(--text-h2)] font-light leading-snug">
-                      {activeItem.title}
-                    </h3>
-
-                    {/* Highlight Metric */}
-                    <div className="border-l-2 border-accent bg-accent/5 p-4">
-                      <span className="block font-mono text-[clamp(1.6rem,2.5vw,2.4rem)] font-light text-accent">
-                        {activeItem.stat}
-                      </span>
-                      <span className="mt-1 block font-mono text-[length:var(--text-small)] uppercase tracking-wider text-muted-foreground">
-                        {activeItem.statLabel}
-                      </span>
-                    </div>
-
-                    <p className="text-[length:var(--text-body)] leading-relaxed text-foreground">
-                      {activeItem.highlight}
-                    </p>
-
-                    {activeItem.details && (
-                      <p className="font-mono text-[length:var(--text-small)] leading-normal text-muted-foreground border-t border-border/60 pt-3">
-                        {activeItem.details}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Tags & Action */}
-                  <div className="flex flex-col gap-4 border-t border-border pt-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      {activeItem.tags.map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center gap-1.5 border border-border/70 bg-background px-2.5 py-1 font-mono text-[length:var(--text-small)] text-muted-foreground"
-                        >
-                          <ShieldCheck className="size-3.5 text-accent" />
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveModalItem(activeItem)}
-                      className="btn-primary w-full justify-center py-2.5 font-mono text-[length:var(--text-small)] uppercase"
-                    >
-                      Inspect Audit & Full Image
-                    </button>
-                  </div>
+                <div className="flex flex-col gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveModalItem(activeItem)}
+                    className="flex items-center justify-center gap-2 border border-border bg-background/80 py-2.5 px-4 font-mono text-[length:var(--text-small)] uppercase text-foreground transition-colors hover:bg-foreground hover:text-background"
+                  >
+                    <Maximize2 className="size-4" />
+                    <span>Inspect High-Res Report Image</span>
+                  </button>
                 </div>
               </div>
-            </BlurReveal>
 
-            {/* Grid selector thumbnails for all 5 result items */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {filteredItems.map((item, index) => {
-                const isActive = item.id === activeItem.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActiveItemId(item.id)}
-                    className={cn(
-                      "group relative flex flex-col justify-between border text-left p-3 transition-all duration-300",
-                      isActive
-                        ? "border-accent bg-accent/10 shadow-lg ring-1 ring-accent/50"
-                        : "border-border bg-[color-mix(in_srgb,var(--background)_95%,transparent)] hover:border-foreground/40 hover:bg-background/80"
-                    )}
-                  >
-                    <div className="flex flex-col gap-2.5">
-                      {/* Image Thumbnail */}
-                      <div className="relative isolate aspect-[16/10] w-full overflow-hidden border border-border bg-neutral-950">
-                        <Media
-                          src={item.imageSrc}
-                          alt={item.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                        />
-                        <span className="absolute top-2 left-2 font-mono text-[10px] border border-border bg-background/90 px-1.5 py-0.5 text-foreground">
-                          {pad(index + 1)}
-                        </span>
-                      </div>
-
-                      {/* Info */}
-                      <div>
-                        <span className="block font-mono text-[11px] uppercase tracking-wider text-accent">
-                          {item.category}
-                        </span>
-                        <h4 className="line-clamp-2 text-[length:var(--text-small)] font-normal text-foreground leading-snug mt-1">
-                          {item.title}
-                        </h4>
-                      </div>
-                    </div>
-
-                    <div className="mt-3 flex items-center justify-between border-t border-border/50 pt-2 font-mono text-[11px]">
-                      <span className="text-accent font-medium">{item.stat}</span>
-                      <span className="text-muted-foreground group-hover:text-foreground">Select →</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* SLIDER CAROUSEL MODE */}
-        {viewMode === "slider" && (
-          <div className="kit-card flex flex-col gap-6 p-[1.375rem] lg:p-8">
-            <div ref={emblaRef} className="overflow-hidden">
-              <div className="flex -ml-4 md:-ml-6">
-                {filteredItems.map((item, index) => (
-                  <div
-                    key={item.id}
-                    className="min-w-0 shrink-0 grow-0 basis-full pl-4 md:basis-1/2 md:pl-6 lg:basis-[80%]"
-                  >
-                    <article className="group relative flex h-full flex-col justify-between border border-border bg-[color-mix(in_srgb,var(--background)_90%,transparent)] p-5 lg:p-7">
-                      <div className="flex flex-col gap-5">
-                        {/* Top bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-                          <span className="font-mono text-[length:var(--text-label)] text-muted-foreground">
-                            {`[ ${pad(index + 1)} / ${pad(filteredItems.length)} ]`}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 border border-border bg-background/80 px-3 py-1 font-mono text-[length:var(--text-small)] text-foreground">
-                            <Zap className="size-3.5 text-accent" />
-                            {item.category}
-                          </span>
-                        </div>
-
-                        {/* Title & Client */}
-                        <div className="flex flex-col gap-1">
-                          <h3 className="text-balance text-[length:var(--text-h2)] font-light leading-snug">
-                            {item.title}
-                          </h3>
-                          <p className="font-mono text-[length:var(--text-small)] text-muted-foreground">
-                            {item.client}
-                          </p>
-                        </div>
-
-                        {/* Image display with expand button */}
-                        <div className="relative isolate aspect-[16/9] w-full overflow-hidden border border-border bg-neutral-950">
-                          <Media
-                            src={item.imageSrc}
-                            alt={item.imageAlt}
-                            loading="lazy"
-                            decoding="async"
-                            className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setActiveModalItem(item)}
-                            className="absolute bottom-3 right-3 flex items-center gap-2 border border-border bg-background/90 px-3 py-1.5 font-mono text-[length:var(--text-small)] text-foreground backdrop-blur-md transition-colors hover:bg-foreground hover:text-background"
-                            title="Click to view full image report"
-                          >
-                            <Maximize2 className="size-3.5" />
-                            <span>Expand Report</span>
-                          </button>
-                        </div>
-
-                        {/* Stat & Highlight */}
-                        <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-12 md:items-center">
-                          <div className="md:col-span-4 border-l-2 border-accent pl-4">
-                            <p className="font-mono text-[clamp(1.5rem,2.5vw,2.25rem)] font-light leading-none tracking-tight text-accent">
-                              {item.stat}
-                            </p>
-                            <p className="mt-1.5 font-mono text-[length:var(--text-small)] text-muted-foreground">
-                              {item.statLabel}
-                            </p>
-                          </div>
-                          <div className="md:col-span-8 flex flex-col gap-2">
-                            <p className="text-balance text-[length:var(--text-body)] leading-relaxed text-foreground">
-                              {item.highlight}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Tags footer */}
-                      {item.tags && item.tags.length > 0 && (
-                        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-                          {item.tags.map((t, idx) => (
-                            <span
-                              key={idx}
-                              className="inline-flex items-center gap-1.5 border border-border/60 bg-muted/30 px-2.5 py-1 font-mono text-[length:var(--text-small)] text-muted-foreground"
-                            >
-                              <ShieldCheck className="size-3.5 text-accent/80" />
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </article>
+              {/* Right side: Highlight metric & details */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+                <div className="flex flex-col gap-4">
+                  {/* Highlight Stat Metric Box */}
+                  <div className="border-l-2 border-accent bg-accent/5 p-4">
+                    <span className="block font-mono text-[clamp(1.6rem,2.5vw,2.4rem)] font-light text-accent">
+                      {activeItem.stat}
+                    </span>
+                    <span className="mt-1 block font-mono text-[length:var(--text-small)] uppercase tracking-wider text-muted-foreground">
+                      {activeItem.statLabel}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
 
-            {/* Carousel Navigation Footer */}
-            <div className="flex items-center gap-6 border-t border-border pt-4">
-              <p aria-hidden="true" className="whitespace-nowrap font-mono text-[length:var(--text-label)] tabular-nums">
-                {`${pad(current + 1)} / ${pad(snaps)}`}
-              </p>
-              <div aria-hidden="true" className="relative h-px min-w-0 flex-1 bg-border">
-                <motion.div style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-foreground will-change-transform" />
-              </div>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  aria-label="Previous result slide"
-                  disabled={!canPrev}
-                  onClick={() => emblaApi?.scrollPrev()}
-                  className="flex size-10 cursor-pointer items-center justify-center border border-border transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-foreground"
-                >
-                  <ArrowLeft className="size-4" strokeWidth={1.4} />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next result slide"
-                  disabled={!canNext}
-                  onClick={() => emblaApi?.scrollNext()}
-                  className="flex size-10 cursor-pointer items-center justify-center border border-border transition-colors duration-300 hover:bg-foreground hover:text-background disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-foreground"
-                >
-                  <ArrowRight className="size-4" strokeWidth={1.4} />
-                </button>
+                  <p className="text-[length:var(--text-body)] leading-relaxed text-foreground">
+                    {activeItem.highlight}
+                  </p>
+
+                  {activeItem.details && (
+                    <p className="font-mono text-[length:var(--text-small)] leading-normal text-muted-foreground border-t border-border/60 pt-3">
+                      {activeItem.details}
+                    </p>
+                  )}
+                </div>
+
+                {/* Tags */}
+                {activeItem.tags && activeItem.tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                    {activeItem.tags.map((t, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 border border-border/70 bg-background px-2.5 py-1 font-mono text-[length:var(--text-small)] text-muted-foreground"
+                      >
+                        <ShieldCheck className="size-3.5 text-accent" />
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
-          </div>
+          </BlurReveal>
         )}
+
+        {/* Thumbnail item navigation grid for selecting slides */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {filteredItems.map((item, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className={cn(
+                  "group relative flex flex-col justify-between border text-left p-3.5 transition-all duration-300 cursor-pointer",
+                  isActive
+                    ? "border-accent bg-accent/10 shadow-lg ring-1 ring-accent/50"
+                    : "border-border bg-[color-mix(in_srgb,var(--background)_95%,transparent)] hover:border-foreground/40 hover:bg-background/80"
+                )}
+              >
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between font-mono text-xs">
+                    <span className="text-muted-foreground">Slide {pad(index + 1)}</span>
+                    <span className="text-accent uppercase">{item.category}</span>
+                  </div>
+                  <h4 className="line-clamp-2 text-[length:var(--text-small)] font-normal text-foreground leading-snug mt-1">
+                    {item.title}
+                  </h4>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between border-t border-border/50 pt-2 font-mono text-[11px]">
+                  <span className="text-accent font-medium">{item.stat}</span>
+                  <span className="text-muted-foreground group-hover:text-foreground">Refract →</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* High-Res Modal Lightbox */}
@@ -603,7 +408,7 @@ export default function WorkResultsSlider({
                 <button
                   type="button"
                   onClick={() => setActiveModalItem(null)}
-                  className="flex size-9 items-center justify-center border border-border transition-colors hover:bg-foreground hover:text-background"
+                  className="flex size-9 items-center justify-center border border-border transition-colors hover:bg-foreground hover:text-background cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="size-5" />
