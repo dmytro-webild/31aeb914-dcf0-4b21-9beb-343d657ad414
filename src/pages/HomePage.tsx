@@ -2,22 +2,16 @@ import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import PortfolioGrid from "@/components/sections/portfolio/PortfolioGrid";
+import PricingCards from "@/components/sections/pricing/PricingCards";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
-import LoaderParticleCount from "@/components/loaders/LoaderParticleCount";
 
 export default function HomePage() {
   return (
     <>
       <ParticleDriftStage
         variant="signal"
-      />
-
-      <LoaderParticleCount
-        brand="SPK Receptionist"
-        label="Initializing AI reception"
-        introDelay={1.4}
       />
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
@@ -33,7 +27,7 @@ export default function HomePage() {
             text: "Book a free demo",
             href: "#contact"
           }}
-          introDelay={1.4}
+          introDelay={0}
         />
       </div>
 
@@ -51,21 +45,14 @@ export default function HomePage() {
           items={[
             {
               title: "AI Receptionist",
-              description: "Answers every call 24/7, sounds natural, and books jobs straight into your calendar.",
+              description: "Answers every call 24/7, books jobs into your calendar, handles common questions, and texts you a summary after every call.",
               imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg",
               imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
               href: "#contact"
             },
             {
-              title: "Instant Text Summaries",
-              description: "Get a text after every call with the caller's name, number and what they need.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-hands-typing-scrolling-smartphone-while-sitting_1308-188247.jpg",
-              imageAlt: "Close Up of Hands Typing and Scrolling on a Smartphone While Sitting",
-              href: "#contact"
-            },
-            {
-              title: "Websites That Book Jobs",
-              description: "A fast, modern website for your trade, built to get the phone ringing.",
+              title: "Website Build",
+              description: "A fast, modern website built for your business, designed to turn visitors into calls and booked jobs.",
               imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg",
               imageAlt: "Woman using cellphone over the laptop on the desk",
               href: "#contact"
@@ -77,6 +64,10 @@ export default function HomePage() {
 
       <div id="portfolio" data-webild-section="PortfolioGrid" data-webild-section-id="PortfolioGrid-1" data-section="portfolio">
         <PortfolioGrid />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingCards" data-webild-section-id="PricingCards-1" data-section="pricing">
+        <PricingCards />
       </div>
 
       <div id="faq" data-webild-section="FaqPaperAccordion" data-webild-section-id="FaqPaperAccordion-1" data-section="faq">
