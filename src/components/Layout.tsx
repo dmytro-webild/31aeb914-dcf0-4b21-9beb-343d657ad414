@@ -35,6 +35,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Portfolio",
+              href: "#portfolio"
+            },
+            {
               name: "Results",
               href: "#results"
             },
