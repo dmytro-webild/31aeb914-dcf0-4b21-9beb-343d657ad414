@@ -51,7 +51,7 @@ const ServicesTiltCards = ({
             </BlurReveal>
           )}
         </div>
-        <div className="grid grid-cols-1 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
+        <div className={cn("grid grid-cols-1 gap-1.5", items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3")}>
           {items.map((item, index) => (
             <DepthTiltCard key={index} maxTilt={6} className="h-full">
               <BlurReveal as="article" delay={(index % 3) * 0.1} className="kit-card flex h-full flex-col gap-6 p-[1.375rem] lg:p-8">

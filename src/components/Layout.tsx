@@ -39,6 +39,10 @@ export default function Layout() {
               href: "#portfolio"
             },
             {
+              name: "Pricing",
+              href: "#pricing"
+            },
+            {
               name: "FAQ",
               href: "#faq"
             },
@@ -69,11 +73,7 @@ export default function Layout() {
                   href: "#services"
                 },
                 {
-                  text: "Instant Text Summaries",
-                  href: "#services"
-                },
-                {
-                  text: "Websites That Book Jobs",
+                  text: "Website Build",
                   href: "#services"
                 },
                 {
@@ -92,6 +92,10 @@ export default function Layout() {
                 {
                   text: "Recent Work",
                   href: "#portfolio"
+                },
+                {
+                  text: "Pricing",
+                  href: "#pricing"
                 },
                 {
                   text: "FAQ",

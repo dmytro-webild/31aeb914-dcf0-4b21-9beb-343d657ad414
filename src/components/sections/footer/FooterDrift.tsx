@@ -10,8 +10,8 @@ export default function FooterDrift({
   brand = "SPK Receptionist",
   note = "24/7 AI receptionist and fast, high-converting websites for local service businesses.",
   columns = [
-    { title: "Services", links: [{ text: "AI Receptionist", href: "#services" }, { text: "Instant Text Summaries", href: "#services" }, { text: "Websites That Book Jobs", href: "#services" }] },
-    { title: "Company", links: [{ text: "Why SPK", href: "#stars" }, { text: "Recent Work", href: "#portfolio" }, { text: "FAQ", href: "#faq" }] },
+    { title: "Services", links: [{ text: "AI Receptionist", href: "#services" }, { text: "Website Build", href: "#services" }] },
+    { title: "Company", links: [{ text: "Why SPK", href: "#stars" }, { text: "Recent Work", href: "#portfolio" }, { text: "Pricing", href: "#pricing" }, { text: "FAQ", href: "#faq" }] },
     { title: "Connect", links: [{ text: "Call +1 (929) 833-8835", href: "tel:+19298338835" }, { text: "Book a free demo", href: "#contact" }] },
   ],
   copyright = "© 2026 SPK Receptionist",
