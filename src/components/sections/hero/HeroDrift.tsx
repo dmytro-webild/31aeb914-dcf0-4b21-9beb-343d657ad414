@@ -45,12 +45,12 @@ export default function HeroDrift({
                 </BlurReveal>
               )}
               <BlurReveal delay={introDelay + 0.45} className="flex w-full flex-col gap-1.5 lg:w-auto lg:flex-row">
+                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full lg:w-auto" />
                 {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary">
+                  <a href={secondaryButton.href} className="btn-secondary w-full lg:w-auto">
                     <p className="btn-label">{secondaryButton.text}</p>
                   </a>
                 )}
-                <StarButton text={primaryButton.text} href={primaryButton.href} className="w-full lg:w-auto" />
               </BlurReveal>
             </div>
           </div>

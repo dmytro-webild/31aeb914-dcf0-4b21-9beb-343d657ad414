@@ -16,16 +16,20 @@ export default function HomePage() {
 
       <div id="home" data-webild-section="HeroDrift" data-webild-section-id="HeroDrift-1" data-section="home">
         <HeroDrift
-          title="Never miss another call."
-          description="SPK Receptionist answers every call 24/7, books the job, and texts you the details, so missed calls stop costing you work."
+          title="More calls. Every one answered."
+          description="We build websites that get your phone ringing, and an AI receptionist that answers every call 24/7 and books the job."
           tags={[
+            "Website builds",
             "AI receptionist",
-            "Websites",
             "24/7 answering"
           ]}
           primaryButton={{
             text: "Book a free demo",
             href: "#contact"
+          }}
+          secondaryButton={{
+            text: "See our work",
+            href: "#portfolio"
           }}
           introDelay={0}
         />
