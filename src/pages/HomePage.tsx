@@ -52,7 +52,7 @@ export default function HomePage() {
               title: "AI Receptionist",
               description: "Answers every call 24/7, books jobs into your calendar, handles common questions, and texts you a summary after every call.",
               price: "$400/month",
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg?_wi=2",
               imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
               href: "#contact",
               buttonText: "Book a free demo"
@@ -62,7 +62,7 @@ export default function HomePage() {
               title: "Website Build",
               description: "A fast, modern website built for your business, designed to turn visitors into calls and booked jobs.",
               price: "$600 one-time or $400/month",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg?_wi=2",
               imageAlt: "Woman using cellphone over the laptop on the desk",
               href: "#contact",
               buttonText: "Book a free demo"
