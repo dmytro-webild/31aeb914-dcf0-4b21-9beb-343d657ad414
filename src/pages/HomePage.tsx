@@ -52,22 +52,22 @@ export default function HomePage() {
             {
               title: "AI Receptionist",
               description: "Answers every call 24/7, sounds natural, and books jobs straight into your calendar.",
-              imageSrc: "photo://ai receptionist answering call on smartphone",
-              imageAlt: "AI Receptionist answering call 24/7",
+              imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg",
+              imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
               href: "#contact"
             },
             {
               title: "Instant Text Summaries",
               description: "Get a text after every call with the caller's name, number and what they need.",
-              imageSrc: "photo://text message notification on smartphone screen",
-              imageAlt: "Instant text summary notification",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-hands-typing-scrolling-smartphone-while-sitting_1308-188247.jpg",
+              imageAlt: "Close Up of Hands Typing and Scrolling on a Smartphone While Sitting",
               href: "#contact"
             },
             {
               title: "Websites That Book Jobs",
               description: "A fast, modern website for your trade, built to get the phone ringing.",
-              imageSrc: "photo://modern contractor website on laptop and mobile screen",
-              imageAlt: "Modern trade contractor website",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg",
+              imageAlt: "Woman using cellphone over the laptop on the desk",
               href: "#contact"
             }
           ]}
