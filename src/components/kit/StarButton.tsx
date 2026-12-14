@@ -1,8 +1,13 @@
-type StarButtonProps = { text: string; href: string; className?: string };
+type StarButtonProps = {
+  text: string;
+  href: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  className?: string;
+};
 
-export default function StarButton({ text, href, className }: StarButtonProps) {
+export default function StarButton({ text, href, onClick, className }: StarButtonProps) {
   return (
-    <a href={href} className={`group flex gap-1.5 ${className ?? ""}`}>
+    <a href={href} onClick={onClick} className={`group flex gap-1.5 ${className ?? ""}`}>
       <div className="btn-primary flex-1 group-hover:bg-[#dcdcdc] group-focus-visible:bg-[#dcdcdc]">
         <p className="btn-label">{text}</p>
       </div>

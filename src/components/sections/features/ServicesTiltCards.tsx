@@ -25,6 +25,7 @@ type ServicesTiltCardsProps = {
   description?: string;
   items?: Service[];
   linkText?: string;
+  onSelectService?: (service: string) => void;
   ariaLabel?: string;
   className?: string;
 };
@@ -42,7 +43,7 @@ const ServicesTiltCards = ({
       imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg?_wi=1",
       imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
       href: "#contact",
-      buttonText: "Book a free demo"
+      buttonText: "Book AI Receptionist"
     },
     {
       id: "service-website-build",
@@ -52,10 +53,11 @@ const ServicesTiltCards = ({
       imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg?_wi=1",
       imageAlt: "Woman using cellphone over the laptop on the desk",
       href: "#contact",
-      buttonText: "Book a free demo"
+      buttonText: "Book Website Build"
     }
   ],
-  linkText = "Book a free demo",
+  linkText = "Book a service",
+  onSelectService,
   ariaLabel,
   className,
 }: ServicesTiltCardsProps) => {
@@ -129,9 +131,15 @@ const ServicesTiltCards = ({
                   )}
                   <a
                     href={item.href || "#contact"}
+                    onClick={(e) => {
+                      if (onSelectService) {
+                        e.preventDefault();
+                        onSelectService(item.title);
+                      }
+                    }}
                     className="btn-primary w-full text-center inline-flex items-center justify-center"
                   >
-                    {item.buttonText || item.linkText || linkText || "Book a free demo"}
+                    {item.buttonText || item.linkText || linkText || "Book a service"}
                   </a>
                 </div>
               </article>

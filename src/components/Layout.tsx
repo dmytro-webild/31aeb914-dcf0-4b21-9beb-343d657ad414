@@ -52,7 +52,7 @@ export default function Layout() {
             }
           ]}
           primaryButton={{
-            text: "Book a free demo",
+            text: "Book a service",
             href: "#contact"
           }}
         />
@@ -111,7 +111,7 @@ export default function Layout() {
                   href: "tel:+19298338835"
                 },
                 {
-                  text: "Book a free demo",
+                  text: "Book a service",
                   href: "#contact"
                 },
                 {

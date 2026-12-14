@@ -1,3 +1,4 @@
+import { useState } from "react";
 import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
@@ -8,6 +9,16 @@ import ContactInlineField from "@/components/sections/contact/ContactInlineField
 import ParticleDriftStage from "@/components/kit/ParticleDriftStage";
 
 export default function HomePage() {
+  const [selectedService, setSelectedService] = useState<string>("AI Receptionist");
+
+  const handleSelectService = (service: string) => {
+    setSelectedService(service);
+    const element = document.getElementById("contact");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <ParticleDriftStage
@@ -24,7 +35,7 @@ export default function HomePage() {
             "24/7 answering"
           ]}
           primaryButton={{
-            text: "Book a free demo",
+            text: "Book a service",
             href: "#contact"
           }}
           secondaryButton={{
@@ -32,6 +43,7 @@ export default function HomePage() {
             href: "#services"
           }}
           introDelay={0}
+          onSelectService={handleSelectService}
         />
       </div>
 
@@ -55,7 +67,7 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg?_wi=2",
               imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
               href: "#contact",
-              buttonText: "Book a free demo"
+              buttonText: "Book AI Receptionist"
             },
             {
               id: "service-website-build",
@@ -65,10 +77,11 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg?_wi=2",
               imageAlt: "Woman using cellphone over the laptop on the desk",
               href: "#contact",
-              buttonText: "Book a free demo"
+              buttonText: "Book Website Build"
             }
           ]}
-          linkText="Book a free demo"
+          linkText="Book a service"
+          onSelectService={handleSelectService}
         />
       </div>
 
@@ -77,7 +90,7 @@ export default function HomePage() {
       </div>
 
       <div id="pricing" data-webild-section="PricingCards" data-webild-section-id="PricingCards-1" data-section="pricing">
-        <PricingCards />
+        <PricingCards onSelectService={handleSelectService} />
       </div>
 
       <div id="faq" data-webild-section="FaqPaperAccordion" data-webild-section-id="FaqPaperAccordion-1" data-section="faq">
@@ -94,7 +107,7 @@ export default function HomePage() {
             },
             {
               title: "How long does setup take?",
-              description: "Usually a few days after our first call."
+              description: "Usually a few days after booking your service."
             },
             {
               title: "How much does it cost?",
@@ -106,14 +119,15 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
         <ContactInlineField
-          title="Book a free demo"
+          title="Book your service"
+          subtext="Tell us about your business and we'll get you set up."
           phone="+1 (929) 833-8835"
-          namePlaceholder="Full name"
-          emailPlaceholder="Work email"
-          buttonText="Book a free demo"
-          successText="Thank you. We will get in touch shortly."
-          errorText="Please enter a valid email address."
-          sendingText="Sending..."
+          selectedService={selectedService}
+          onServiceChange={setSelectedService}
+          buttonText="Book now"
+          successText="Thank you! Your booking request has been received. We'll get back to you shortly."
+          errorText="Please fill out all required fields with a valid email."
+          sendingText="Booking..."
           sendErrorText="Sending failed, please try again."
         />
       </div>

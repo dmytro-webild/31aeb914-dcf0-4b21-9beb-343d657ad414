@@ -12,7 +12,7 @@ export default function FooterDrift({
   columns = [
     { title: "Services", links: [{ text: "AI Receptionist", href: "#services" }, { text: "Website Build", href: "#services" }] },
     { title: "Company", links: [{ text: "Why SPK", href: "#stars" }, { text: "Recent Work", href: "#portfolio" }, { text: "Pricing", href: "#pricing" }, { text: "FAQ", href: "#faq" }] },
-    { title: "Connect", links: [{ text: "Call +1 (929) 833-8835", href: "tel:+19298338835" }, { text: "Book a free demo", href: "#contact" }] },
+    { title: "Connect", links: [{ text: "Call +1 (929) 833-8835", href: "tel:+19298338835" }, { text: "Book a service", href: "#contact" }] },
   ],
   copyright = "© 2026 SPK Receptionist",
   className,
