@@ -16,6 +16,11 @@ export interface ReportCard {
     amount: string;
     subtext: string;
   };
+  stats?: {
+    net?: string;
+    returnOnPlan?: string;
+    planOnly?: string;
+  };
 }
 
 const REPORT_CARDS: ReportCard[] = [
@@ -32,6 +37,9 @@ const REPORT_CARDS: ReportCard[] = [
       amount: "~$2,000/mo",
       subtext: "Leakage drops from ~35% to ~1%",
     },
+    stats: {
+      planOnly: "Plan: $400/mo",
+    },
   },
   {
     id: "roofing-atlanta",
@@ -44,6 +52,10 @@ const REPORT_CARDS: ReportCard[] = [
     after: {
       amount: "+$6,600/mo",
       subtext: "Conservative case +$2,700/mo",
+    },
+    stats: {
+      net: "$6,200/mo",
+      returnOnPlan: "16x",
     },
   },
   {
@@ -58,6 +70,10 @@ const REPORT_CARDS: ReportCard[] = [
       amount: "+$4,900/mo",
       subtext: "Conservative case +$1,800/mo",
     },
+    stats: {
+      net: "$4,500/mo",
+      returnOnPlan: "12x",
+    },
   },
   {
     id: "hvac-brooklyn",
@@ -70,6 +86,10 @@ const REPORT_CARDS: ReportCard[] = [
     after: {
       amount: "+$5,000/mo",
       subtext: "Conservative case +$2,500/mo",
+    },
+    stats: {
+      net: "$4,600/mo",
+      returnOnPlan: "12x",
     },
   },
   {
@@ -84,6 +104,10 @@ const REPORT_CARDS: ReportCard[] = [
       amount: "+$2,000/mo",
       subtext: "Conservative case +$800/mo",
     },
+    stats: {
+      net: "$1,600/mo",
+      returnOnPlan: "5x",
+    },
   },
   {
     id: "roofing-miami",
@@ -97,6 +121,10 @@ const REPORT_CARDS: ReportCard[] = [
       amount: "+$4,900/mo",
       subtext: "Conservative case +$2,400/mo",
     },
+    stats: {
+      net: "$4,500/mo",
+      returnOnPlan: "12x",
+    },
   },
   {
     id: "plumbing-new-york",
@@ -109,6 +137,10 @@ const REPORT_CARDS: ReportCard[] = [
     after: {
       amount: "+$7,800/mo",
       subtext: "Conservative case +$3,100/mo",
+    },
+    stats: {
+      net: "$7,400/mo",
+      returnOnPlan: "19x",
     },
   },
 ];
@@ -282,7 +314,7 @@ export default function SampleRevenueReports({
 
         {/* 3D Animated Carousel Container */}
         <div
-          className="relative my-4 flex h-[480px] sm:h-[520px] w-full items-center justify-center select-none"
+          className="relative my-4 flex h-[550px] sm:h-[590px] w-full items-center justify-center select-none"
           onMouseMove={handleMouseMove}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
@@ -310,9 +342,9 @@ export default function SampleRevenueReports({
                       : "all 500ms ease-out",
                 }}
               >
-                <article className="kit-card relative flex flex-col justify-between gap-6 p-[1.375rem] lg:p-8 hover:border-accent/40 transition-colors duration-300">
+                <article className="kit-card relative flex flex-col justify-between gap-4 p-5 lg:p-6 hover:border-accent/40 transition-colors duration-300">
                   {/* Top Bar */}
-                  <div className="flex items-center justify-between border-b border-border pb-3.5">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
                     <div className="flex items-center gap-2">
                       <Building2 className="size-4 text-accent" />
                       <h3 className="font-heading text-[length:var(--text-h3)] font-light text-foreground tracking-tight">
@@ -325,7 +357,7 @@ export default function SampleRevenueReports({
                   </div>
 
                   {/* BEFORE Box */}
-                  <div className="flex flex-col gap-1.5 border border-border bg-muted/40 p-4 sm:p-5">
+                  <div className="flex flex-col gap-1 border border-border bg-muted/40 p-3.5 sm:p-4">
                     <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground tracking-[var(--label-tracking)]">
                       <AlertCircle className="size-3.5 shrink-0 text-muted-foreground" />
                       <span>Likely modelled leak</span>
@@ -339,7 +371,7 @@ export default function SampleRevenueReports({
                   </div>
 
                   {/* AFTER Box */}
-                  <div className="flex flex-col gap-1.5 border border-accent/40 bg-[color-mix(in_srgb,var(--background)_80%,var(--accent)_12%)] p-4 sm:p-5">
+                  <div className="flex flex-col gap-1 border border-accent/40 bg-[color-mix(in_srgb,var(--background)_80%,var(--accent)_12%)] p-3.5 sm:p-4">
                     <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-accent font-medium tracking-[var(--label-tracking)]">
                       <TrendingUp className="size-3.5 shrink-0 text-accent" />
                       <span>{card.after.label ?? "Recovered with SPK (at 14% capture)"}</span>
@@ -351,6 +383,36 @@ export default function SampleRevenueReports({
                       {card.after.subtext}
                     </div>
                   </div>
+
+                  {/* Stats Box under AFTER Box */}
+                  {card.stats && (
+                    card.stats.planOnly ? (
+                      <div className="flex flex-col gap-1 border border-border bg-muted/40 p-3 sm:p-3.5">
+                        <span className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground tracking-[var(--label-tracking)]">
+                          {card.stats.planOnly}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                        <div className="flex flex-col gap-1 border border-border bg-muted/40 p-3 sm:p-3.5">
+                          <span className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground tracking-[var(--label-tracking)] leading-tight">
+                            Net of the $400/mo plan
+                          </span>
+                          <div className="font-heading text-[length:var(--text-h3)] font-light text-foreground tracking-tight">
+                            {card.stats.net}
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-1 border border-border bg-muted/40 p-3 sm:p-3.5">
+                          <span className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground tracking-[var(--label-tracking)] leading-tight">
+                            Return on plan
+                          </span>
+                          <div className="font-heading text-[length:var(--text-h3)] font-semibold text-accent tracking-tight">
+                            {card.stats.returnOnPlan}
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  )}
                 </article>
               </div>
             );
@@ -398,7 +460,7 @@ export default function SampleRevenueReports({
 
           {/* Note in small text */}
           <p className="max-w-xl text-center text-[length:var(--text-small)] text-muted-foreground leading-normal font-sans">
-            Modelled from public business signals, not measured revenue. The 14% capture rate is an illustrative assumption, not a guarantee.
+            Modelled from public business signals, not measured revenue. The 14% capture rate is an illustrative assumption, not a guarantee. Return = recovered ÷ $400 monthly plan.
           </p>
 
           {/* Book AI Receptionist Button */}
