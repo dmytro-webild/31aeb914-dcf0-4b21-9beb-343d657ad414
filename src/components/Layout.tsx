@@ -20,14 +20,14 @@ export default function Layout() {
 
       <header className="relative z-10" data-webild-section="Header">
         <NavbarDrift
-          brand="SPK Reception"
+          brand="SPK Receptionist"
           navItems={[
             {
               name: "Home",
               href: "#home"
             },
             {
-              name: "About",
+              name: "Why SPK",
               href: "#stars"
             },
             {
@@ -39,16 +39,16 @@ export default function Layout() {
               href: "#portfolio"
             },
             {
-              name: "Results",
-              href: "#results"
+              name: "FAQ",
+              href: "#faq"
             },
             {
-              name: "Installations",
-              href: "#model"
+              name: "Contact",
+              href: "#contact"
             }
           ]}
           primaryButton={{
-            text: "Get Proposal",
+            text: "Book a free demo",
             href: "#contact"
           }}
         />
@@ -58,31 +58,27 @@ export default function Layout() {
       </main>
       <footer className="relative z-10" data-webild-section="Footer" data-section="footer">
         <FooterDrift
-          brand="SPK Reception"
-          note="Modern digital reception, premium concierge, and advanced front-desk management for modern office buildings."
+          brand="SPK Receptionist"
+          note="24/7 AI receptionist and fast, high-converting websites for local service businesses."
           columns={[
             {
-              title: "Solutions",
+              title: "Services",
               links: [
                 {
-                  text: "Digital Check-In",
+                  text: "AI Receptionist",
                   href: "#services"
                 },
                 {
-                  text: "Work & Audit Results",
-                  href: "#results"
-                },
-                {
-                  text: "Concierge Staffing",
-                  href: "#stars"
-                },
-                {
-                  text: "Visitor Management",
+                  text: "Instant Text Summaries",
                   href: "#services"
                 },
                 {
-                  text: "Building Security",
+                  text: "Websites That Book Jobs",
                   href: "#services"
+                },
+                {
+                  text: "Recent Work",
+                  href: "#portfolio"
                 }
               ]
             },
@@ -90,16 +86,16 @@ export default function Layout() {
               title: "Company",
               links: [
                 {
-                  text: "About SPK",
+                  text: "Why SPK",
                   href: "#stars"
                 },
                 {
-                  text: "Live Installations",
-                  href: "#model"
+                  text: "Recent Work",
+                  href: "#portfolio"
                 },
                 {
-                  text: "Client Reviews",
-                  href: "#testimonial"
+                  text: "FAQ",
+                  href: "#faq"
                 }
               ]
             },
@@ -107,21 +103,21 @@ export default function Layout() {
               title: "Connect",
               links: [
                 {
-                  text: "Get in Touch",
+                  text: "Call ",
+                  href: ""
+                },
+                {
+                  text: "Book a free demo",
                   href: "#contact"
                 },
                 {
-                  text: "Common Questions",
-                  href: "#faq"
-                },
-                {
-                  text: "hello@spkreception.com",
-                  href: "mailto:hello@spkreception.com"
+                  text: "pkleadgen@spkleadgen.com",
+                  href: "mailto:pkleadgen@spkleadgen.com"
                 }
               ]
             }
           ]}
-          copyright="© 2026 SPK Reception. All rights reserved."
+          copyright="© 2026 SPK Receptionist"
         />
       </footer>
     </div>
