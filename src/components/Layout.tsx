@@ -103,8 +103,8 @@ export default function Layout() {
               title: "Connect",
               links: [
                 {
-                  text: "Call ",
-                  href: ""
+                  text: "Call +1 (929) 833-8835",
+                  href: "tel:+19298338835"
                 },
                 {
                   text: "Book a free demo",

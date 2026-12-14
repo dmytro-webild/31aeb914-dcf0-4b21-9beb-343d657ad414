@@ -106,7 +106,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactInlineField" data-webild-section-id="ContactInlineField-1" data-section="contact">
         <ContactInlineField
           title="Book a free demo"
-          phone=""
+          phone="+1 (929) 833-8835"
           namePlaceholder="Full name"
           emailPlaceholder="Work email"
           buttonText="Book a free demo"
