@@ -12,6 +12,7 @@ export interface ReportCard {
     subtext: string;
   };
   after: {
+    label?: string;
     amount: string;
     subtext: string;
   };
@@ -27,8 +28,9 @@ const REPORT_CARDS: ReportCard[] = [
       subtext: "up to $72,000/mo",
     },
     after: {
-      amount: "+$7,100/mo",
-      subtext: "Leakage drops from ~35% to ~1% · Remaining leak ~$2,000/mo conservative case",
+      label: "Remaining leak with SPK",
+      amount: "~$2,000/mo",
+      subtext: "Leakage drops from ~35% to ~1%",
     },
   },
   {
@@ -340,7 +342,7 @@ export default function SampleRevenueReports({
                   <div className="flex flex-col gap-1.5 border border-accent/40 bg-[color-mix(in_srgb,var(--background)_80%,var(--accent)_12%)] p-4 sm:p-5">
                     <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-accent font-medium tracking-[var(--label-tracking)]">
                       <TrendingUp className="size-3.5 shrink-0 text-accent" />
-                      <span>Recovered with SPK (at 14% capture)</span>
+                      <span>{card.after.label ?? "Recovered with SPK (at 14% capture)"}</span>
                     </div>
                     <div className="font-heading text-[length:var(--text-h2)] font-semibold text-accent tracking-tight">
                       {card.after.amount}
