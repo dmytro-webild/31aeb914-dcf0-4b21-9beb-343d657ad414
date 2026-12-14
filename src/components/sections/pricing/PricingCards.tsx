@@ -23,6 +23,7 @@ type PricingCardsProps = {
   title?: string;
   description?: string;
   plans?: PricingPlan[];
+  onSelectService?: (service: string) => void;
   ariaLabel?: string;
   className?: string;
 };
@@ -44,7 +45,7 @@ export default function PricingCards({
         "Custom knowledge base for your trade"
       ],
       href: "#contact",
-      buttonText: "Book a free demo"
+      buttonText: "Book AI Receptionist"
     },
     {
       title: "Website Build",
@@ -58,9 +59,10 @@ export default function PricingCards({
         "Full trade branding & custom content"
       ],
       href: "#contact",
-      buttonText: "Book a free demo"
+      buttonText: "Book Website Build"
     }
   ],
+  onSelectService,
   ariaLabel,
   className,
 }: PricingCardsProps) {
@@ -120,7 +122,17 @@ export default function PricingCards({
                 </div>
 
                 <div className="pt-4 border-t border-border">
-                  <StarButton text={plan.buttonText ?? "Book a free demo"} href={plan.href ?? "#contact"} className="w-full" />
+                  <StarButton
+                    text={plan.buttonText ?? "Book a service"}
+                    href={plan.href ?? "#contact"}
+                    onClick={(e) => {
+                      if (onSelectService) {
+                        e.preventDefault();
+                        onSelectService(plan.title);
+                      }
+                    }}
+                    className="w-full"
+                  />
                 </div>
               </BlurReveal>
             </DepthTiltCard>

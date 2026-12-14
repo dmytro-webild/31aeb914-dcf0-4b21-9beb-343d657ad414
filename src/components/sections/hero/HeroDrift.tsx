@@ -8,16 +8,18 @@ type HeroDriftProps = {
   primaryButton?: { text: string; href: string };
   secondaryButton?: { text: string; href: string };
   introDelay?: number;
+  onSelectService?: (service: string) => void;
   className?: string;
 };
 
 export default function HeroDrift({
-  title = "Motion that answers back",
-  description = "It follows your pointer, your scroll and your pause, and it moves in reply.",
-  tags = ["Particle engine", "Scroll morphs", "Pointer field"],
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton,
+  title = "More calls. Every one answered.",
+  description = "We build websites that get your phone ringing, and an AI receptionist that answers every call 24/7 and books the job.",
+  tags = ["Website builds", "AI receptionist", "24/7 answering"],
+  primaryButton = { text: "Book a service", href: "#contact" },
+  secondaryButton = { text: "See services", href: "#services" },
   introDelay = 0,
+  onSelectService,
   className,
 }: HeroDriftProps) {
   return (
@@ -36,7 +38,13 @@ export default function HeroDrift({
             {/* Service Choice Cards */}
             <BlurReveal delay={introDelay + 0.25} className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 my-1">
               <a
-                href="#service-ai-receptionist"
+                href="#contact"
+                onClick={(e) => {
+                  if (onSelectService) {
+                    e.preventDefault();
+                    onSelectService("AI Receptionist");
+                  }
+                }}
                 className="kit-card group p-5 lg:p-6 flex flex-col justify-between transition-all duration-300 hover:border-accent hover:bg-[color-mix(in_srgb,var(--background)_75%,var(--accent)_10%)] cursor-pointer"
               >
                 <div>
@@ -59,7 +67,13 @@ export default function HeroDrift({
               </a>
 
               <a
-                href="#service-website-build"
+                href="#contact"
+                onClick={(e) => {
+                  if (onSelectService) {
+                    e.preventDefault();
+                    onSelectService("Website Build");
+                  }
+                }}
                 className="kit-card group p-5 lg:p-6 flex flex-col justify-between transition-all duration-300 hover:border-accent hover:bg-[color-mix(in_srgb,var(--background)_75%,var(--accent)_10%)] cursor-pointer"
               >
                 <div>
