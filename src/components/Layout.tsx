@@ -39,6 +39,10 @@ export default function Layout() {
               href: "#portfolio"
             },
             {
+              name: "Reports",
+              href: "#reports"
+            },
+            {
               name: "Pricing",
               href: "#pricing"
             },

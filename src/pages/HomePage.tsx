@@ -3,6 +3,7 @@ import HeroDrift from "@/components/sections/hero/HeroDrift";
 import StatementStarPassage from "@/components/sections/statement/StatementStarPassage";
 import ServicesTiltCards from "@/components/sections/features/ServicesTiltCards";
 import PortfolioGrid from "@/components/sections/portfolio/PortfolioGrid";
+import SampleRevenueReports from "@/components/sections/reports/SampleRevenueReports";
 import PricingCards from "@/components/sections/pricing/PricingCards";
 import FaqPaperAccordion from "@/components/sections/faq/FaqPaperAccordion";
 import ContactInlineField from "@/components/sections/contact/ContactInlineField";
@@ -87,6 +88,10 @@ export default function HomePage() {
 
       <div id="portfolio" data-webild-section="PortfolioGrid" data-webild-section-id="PortfolioGrid-1" data-section="portfolio">
         <PortfolioGrid />
+      </div>
+
+      <div id="reports" data-webild-section="SampleRevenueReports" data-webild-section-id="SampleRevenueReports-1" data-section="reports">
+        <SampleRevenueReports onSelectService={handleSelectService} />
       </div>
 
       <div id="pricing" data-webild-section="PricingCards" data-webild-section-id="PricingCards-1" data-section="pricing">
