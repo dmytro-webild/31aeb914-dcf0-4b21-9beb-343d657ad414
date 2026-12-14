@@ -8,6 +8,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type ContactInlineFieldProps = {
   title?: string;
+  phone?: string;
   namePlaceholder?: string;
   emailPlaceholder?: string;
   buttonText?: string;
@@ -22,6 +23,7 @@ type ContactInlineFieldProps = {
 
 const ContactInlineField = ({
   title = "Let's talk.",
+  phone,
   namePlaceholder = "Name",
   emailPlaceholder = "Email",
   buttonText = "Contact us",
@@ -46,11 +48,19 @@ const ContactInlineField = ({
 
   return (
     <section id="contact" data-drift="hero" aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)]", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-9 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
-        <BlurReveal as="h2" className="max-w-[14ch] text-balance text-[length:var(--text-display)]">
+      <div className="mx-auto flex w-[var(--container)] flex-col items-center gap-6 border border-border bg-[color-mix(in_srgb,var(--background)_85%,transparent)] p-[1.375rem] text-center backdrop-blur-[14px] lg:p-8">
+        <BlurReveal as="h2" className="max-w-[18ch] text-balance text-[length:var(--text-display)]">
           {title}
         </BlurReveal>
-        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[35rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row">
+        {phone && (
+          <BlurReveal delay={0.05} className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
+            Call or text us:{" "}
+            <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="text-foreground underline underline-offset-4 hover:text-accent transition-colors">
+              {phone}
+            </a>
+          </BlurReveal>
+        )}
+        <BlurReveal as="form" delay={0.1} onSubmit={submit} className="flex w-full max-w-[35rem] flex-col border border-border bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] lg:flex-row mt-2">
           {form.honeypot}
           <input name="name" placeholder={namePlaceholder} aria-label={namePlaceholder} autoComplete="name" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />
           <input name="email" type="email" placeholder={emailPlaceholder} aria-label={emailPlaceholder} autoComplete="email" className="h-[3.25rem] min-w-0 shrink-0 lg:flex-1 border-b border-border bg-transparent px-[1.125rem] text-[length:var(--text-body)] placeholder:text-muted-foreground focus:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] focus:outline-none lg:border-r lg:border-b-0" />

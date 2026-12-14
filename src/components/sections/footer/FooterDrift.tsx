@@ -7,14 +7,14 @@ type FooterDriftProps = {
 };
 
 export default function FooterDrift({
-  brand = "Drift",
-  note = "A particle layer that reads your visitors and answers in motion.",
+  brand = "SPK Receptionist",
+  note = "24/7 AI receptionist and fast, high-converting websites for local service businesses.",
   columns = [
-    { title: "Engine", links: [{ text: "Overview", href: "#" }, { text: "Shapes", href: "#" }, { text: "Pointer field", href: "#" }, { text: "Performance", href: "#" }] },
-    { title: "Studio", links: [{ text: "Work", href: "#" }, { text: "Team", href: "#" }, { text: "Journal", href: "#" }] },
-    { title: "Connect", links: [{ text: "Instagram", href: "#" }, { text: "LinkedIn", href: "#" }, { text: "Dribbble", href: "#" }] },
+    { title: "Services", links: [{ text: "AI Receptionist", href: "#services" }, { text: "Instant Text Summaries", href: "#services" }, { text: "Websites That Book Jobs", href: "#services" }] },
+    { title: "Company", links: [{ text: "Why SPK", href: "#stars" }, { text: "Recent Work", href: "#portfolio" }, { text: "FAQ", href: "#faq" }] },
+    { title: "Connect", links: [{ text: "Call ", href: "" }, { text: "Book a free demo", href: "#contact" }] },
   ],
-  copyright = "© 2026 Drift Studio",
+  copyright = "© 2026 SPK Receptionist",
   className,
 }: FooterDriftProps) {
   return (
