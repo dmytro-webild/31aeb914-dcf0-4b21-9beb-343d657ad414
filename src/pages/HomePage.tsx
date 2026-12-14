@@ -28,8 +28,8 @@ export default function HomePage() {
             href: "#contact"
           }}
           secondaryButton={{
-            text: "See our work",
-            href: "#portfolio"
+            text: "See services",
+            href: "#services"
           }}
           introDelay={0}
         />
@@ -48,18 +48,24 @@ export default function HomePage() {
           title="Built for local service businesses"
           items={[
             {
+              id: "service-ai-receptionist",
               title: "AI Receptionist",
               description: "Answers every call 24/7, books jobs into your calendar, handles common questions, and texts you a summary after every call.",
+              price: "$400/month",
               imageSrc: "https://img.b2bpic.net/free-photo/stylish-bearded-male-blue-jacket-using-smartphone-table-cafe_613910-8826.jpg",
               imageAlt: "Stylish bearded male in a blue jacket using smartphone at the table in a cafe.",
-              href: "#contact"
+              href: "#contact",
+              buttonText: "Book a free demo"
             },
             {
+              id: "service-website-build",
               title: "Website Build",
               description: "A fast, modern website built for your business, designed to turn visitors into calls and booked jobs.",
+              price: "$600 one-time or $400/month",
               imageSrc: "https://img.b2bpic.net/free-photo/woman-using-cellphone-laptop-desk_23-2147854268.jpg",
               imageAlt: "Woman using cellphone over the laptop on the desk",
-              href: "#contact"
+              href: "#contact",
+              buttonText: "Book a free demo"
             }
           ]}
           linkText="Book a free demo"
